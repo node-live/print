@@ -68,7 +68,7 @@ jobs:
       - name: Update
         run: ci/update.py "dist/NODE Print.app"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NODE-Print-${{ steps.version.outputs.version }}-macos
           path: |
@@ -76,7 +76,7 @@ jobs:
             macos/dist/*.dmg
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]'))
         with:
           name: macos-screenshots
